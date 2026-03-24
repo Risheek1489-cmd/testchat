@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Productive To‑Do List</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="app__header">
+        <h1>Productive To‑Do</h1>
+        <p>Plan smart, focus deep, finish fast.</p>
+      </header>
+
+      <section class="panel">
+        <h2>Add a task</h2>
+        <form id="task-form" class="task-form">
+          <label>
+            Task
+            <input id="task-title" name="title" type="text" maxlength="120" placeholder="e.g. Finish Q2 roadmap draft" required />
+          </label>
+
+          <label>
+            Priority
+            <select id="task-priority" name="priority">
+              <option value="high">High</option>
+              <option value="medium" selected>Medium</option>
+              <option value="low">Low</option>
+            </select>
+          </label>
+
+          <label>
+            Due date
+            <input id="task-due" name="dueDate" type="date" />
+          </label>
+
+          <label>
+            Notes
+            <textarea id="task-notes" name="notes" maxlength="300" placeholder="Add details or next action"></textarea>
+          </label>
+
+          <button type="submit">Add task</button>
+        </form>
+      </section>
+
+      <section class="panel controls">
+        <h2>Focus view</h2>
+        <div class="controls__row">
+          <label>
+            Search
+            <input id="search" type="search" placeholder="Find tasks..." />
+          </label>
+
+          <label>
+            Status
+            <select id="filter-status">
+              <option value="all">All</option>
+              <option value="open" selected>Open</option>
+              <option value="done">Done</option>
+            </select>
+          </label>
+
+          <label>
+            Sort by
+            <select id="sort-by">
+              <option value="priority" selected>Priority</option>
+              <option value="dueDate">Due date</option>
+              <option value="created">Created</option>
+            </select>
+          </label>
+        </div>
+      </section>
+
+      <section class="panel stats" aria-live="polite">
+        <h2>Daily momentum</h2>
+        <div class="stats__grid">
+          <article><strong id="open-count">0</strong><span>Open</span></article>
+          <article><strong id="done-count">0</strong><span>Done</span></article>
+          <article><strong id="due-today-count">0</strong><span>Due today</span></article>
+          <article><strong id="high-priority-count">0</strong><span>High priority</span></article>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="list__header">
+          <h2>Your tasks</h2>
+          <button id="clear-done" type="button" class="button--ghost">Clear done</button>
+        </div>
+        <ul id="task-list" class="task-list"></ul>
+        <p id="empty-state" class="empty-state">No tasks match your current filters.</p>
+      </section>
+    </main>
+
+    <template id="task-template">
+      <li class="task-item">
+        <div class="task-item__top">
+          <label class="checkbox-wrap">
+            <input class="toggle" type="checkbox" />
+            <span class="task-title"></span>
+          </label>
+          <span class="priority-pill"></span>
+        </div>
+        <p class="task-notes"></p>
+        <div class="task-item__meta">
+          <span class="due-label"></span>
+          <span class="created-label"></span>
+          <button class="delete-btn button--ghost" type="button">Delete</button>
+        </div>
+      </li>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>
